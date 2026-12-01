@@ -16,19 +16,18 @@
     --bg:#07080d; --panel:#11131c; --line:#232636; --text:#ece8df; --muted:#8d8a96;
     --gold:#d9b46a; --gold2:#f2d9a0; --glow:rgba(217,180,106,.35);
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
   html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif}
   body{background:radial-gradient(ellipse at 50% 20%,#1a1626 0%,var(--bg) 60%);min-height:100%;
-    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:clip}
   .wrap{max-width:720px;margin:0 auto;padding:18px 18px 40px}
   header{text-align:center;padding-top:8px}
   h1{font-family:"Iowan Old Style","Palatino",Georgia,serif;font-weight:400;letter-spacing:.18em;
     font-size:26px;margin:6px 0 2px;color:var(--gold2)}
   .sub{color:var(--muted);font-size:13px;letter-spacing:.08em}
 
-  /* Orb */
-  .stage{position:relative;height:340px;display:flex;align-items:center;justify-content:center;margin:6px 0}
+  .stage{position:relative;height:330px;display:flex;align-items:center;justify-content:center;margin:6px 0 0}
   .ring{position:absolute;border-radius:50%;border:1px solid rgba(217,180,106,.18)}
   .r1{width:300px;height:300px}.r2{width:240px;height:240px}
   .orb{width:150px;height:150px;border-radius:50%;
@@ -40,8 +39,11 @@
   .om{position:absolute;font-family:Georgia,serif;font-size:56px;color:rgba(43,31,13,.75);pointer-events:none}
   .phase{position:absolute;bottom:4px;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);min-height:20px}
   .timeLeft{position:absolute;top:2px;font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;letter-spacing:.1em}
+  .aff{min-height:58px;text-align:center;font-family:"Iowan Old Style","Palatino",Georgia,serif;font-style:italic;
+    font-size:19px;line-height:1.35;color:var(--gold2);padding:6px 14px 0;opacity:0;transition:opacity 1.2s}
+  .aff.show{opacity:1}
 
-  .play{display:block;margin:4px auto 22px;width:84px;height:84px;border-radius:50%;border:1px solid var(--gold);
+  .play{display:block;margin:8px auto 22px;width:84px;height:84px;border-radius:50%;border:1px solid var(--gold);
     background:rgba(217,180,106,.08);color:var(--gold2);font-size:30px;cursor:pointer}
   .play:active{transform:scale(.96)}
 
@@ -53,9 +55,9 @@
     font-size:14px;cursor:pointer;text-align:left;line-height:1.2}
   .chip small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
   .chip.on{border-color:var(--gold);background:rgba(217,180,106,.12);color:var(--gold2)}
-  .row{display:flex;align-items:center;gap:12px;margin:10px 0}
-  .row label{width:92px;font-size:14px;color:var(--muted)}
-  .row .val{width:58px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted)}
+  .row{display:flex;align-items:center;gap:12px;margin:12px 0}
+  .row>label:first-child{width:96px;flex:none;font-size:14px;color:var(--muted)}
+  .row .val{width:52px;flex:none;text-align:right;font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted)}
   input[type=range]{flex:1;accent-color:var(--gold);height:28px}
   .switch{position:relative;width:46px;height:28px;flex:none}
   .switch input{opacity:0;width:0;height:0}
@@ -64,20 +66,22 @@
   .switch input:checked+.slider{background:var(--gold)}
   .switch input:checked+.slider:before{transform:translateX(18px)}
   .note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px}
-  .seg{display:flex;background:#0c0e15;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .seg button{flex:1;background:none;border:none;color:var(--muted);padding:9px 6px;font-size:13px;cursor:pointer}
+  .seg{display:flex;flex:1;background:#0c0e15;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .seg button{flex:1;background:none;border:none;color:var(--muted);padding:10px 4px;font-size:13px;cursor:pointer;min-height:40px}
   .seg button.on{background:rgba(217,180,106,.15);color:var(--gold2)}
   .custom{display:flex;gap:8px;margin-top:10px}
-  .custom input{flex:1;background:#0c0e15;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:9px 12px;font-size:15px}
-  .custom button{background:rgba(217,180,106,.12);border:1px solid var(--gold);color:var(--gold2);border-radius:12px;padding:0 14px}
+  .custom input,select{flex:1;background:#0c0e15;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:9px 12px;font-size:16px}
+  .btn{background:rgba(217,180,106,.12);border:1px solid var(--gold);color:var(--gold2);border-radius:12px;padding:0 14px;min-height:40px;font-size:14px}
+  .dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 1.5s linear;z-index:10}
   footer{text-align:center;color:#555;font-size:11px;margin-top:18px;line-height:1.6}
 </style>
 </head>
 <body>
+<div class="dim" id="dim"></div>
 <div class="wrap">
   <header>
     <h1>STILLNESS</h1>
-    <div class="sub">Om · Frequencies · Breath</div>
+    <div class="sub">Om · Frequencies · Breath · Affirmations</div>
   </header>
 
   <div class="stage">
@@ -87,34 +91,61 @@
     <div class="om">ॐ</div>
     <div class="phase" id="phase">Tap to begin</div>
   </div>
+  <div class="aff" id="affText"></div>
 
   <button class="play" id="playBtn" aria-label="Start">▶</button>
 
   <!-- OM -->
   <div class="card">
     <h2>Om <label class="switch"><input type="checkbox" id="omOn" checked><span class="slider"></span></label></h2>
-    <div class="seg" id="omMode">
-      <button data-v="chant" class="on">Chant (A‑U‑M)</button>
-      <button data-v="drone">Steady drone</button>
+    <div class="row"><label>Voices</label>
+      <div class="seg" id="omVoice">
+        <button data-v="solo">Solo</button><button data-v="choir" class="on">Choir</button><button data-v="monks">Deep monks</button>
+      </div>
     </div>
-    <div class="row"><label>Pitch</label><input type="range" id="omPitch" min="90" max="220" step="0.1" value="136.1"><span class="val" id="omPitchV">136.1</span></div>
-    <div class="row"><label>Chant pace</label><input type="range" id="omPace" min="6" max="16" step="1" value="10"><span class="val" id="omPaceV">10s</span></div>
-    <div class="row"><label>Om volume</label><input type="range" id="omVol" min="0" max="100" value="60"><span class="val" id="omVolV">60%</span></div>
-    <div class="note">136.1 Hz is the traditional “Om” tuning. Lower the pitch for a deeper voice.</div>
+    <div class="row"><label>Style</label>
+      <div class="seg" id="omMode">
+        <button data-v="chant" class="on">Chant A‑U‑M</button><button data-v="drone">Steady hum</button>
+      </div>
+    </div>
+    <div class="row"><label>Pitch</label><input type="range" id="omPitch" min="90" max="220" step="0.1" value="136.1"><span class="val" id="omPitchV"></span></div>
+    <div class="row"><label>Chant length</label><input type="range" id="omPace" min="7" max="18" step="1" value="11"><span class="val" id="omPaceV"></span></div>
+    <div class="row"><label>Om volume</label><input type="range" id="omVol" min="0" max="100" value="65"><span class="val" id="omVolV"></span></div>
+    <div class="note">136.1 Hz is the traditional Om tuning. “Deep monks” sings an octave lower — best with headphones.</div>
+  </div>
+
+  <!-- AFFIRMATIONS -->
+  <div class="card" id="affCard">
+    <h2>Spoken affirmations <label class="switch"><input type="checkbox" id="affOn" checked><span class="slider"></span></label></h2>
+    <div class="row"><label>Type</label>
+      <div class="seg" id="affMode">
+        <button data-v="aff">Affirmations</button><button data-v="ask">Ask‑firmations</button><button data-v="both" class="on">Both</button>
+      </div>
+    </div>
+    <div class="row"><label>How often</label>
+      <div class="seg" id="affGap">
+        <button data-v="20">20s</button><button data-v="45" class="on">45s</button><button data-v="90">90s</button><button data-v="180">3m</button>
+      </div>
+    </div>
+    <div class="row"><label>Voice</label><select id="voiceSel"></select></div>
+    <div class="row"><label>Speed</label><input type="range" id="affRate" min="0.6" max="1.1" step="0.05" value="0.85"><span class="val" id="affRateV"></span></div>
+    <div class="row"><label>Voice volume</label><input type="range" id="affVol" min="0" max="100" value="90"><span class="val" id="affVolV"></span></div>
+    <div class="row"><label></label><button class="btn" id="previewVoice">Hear this voice</button></div>
+    <div class="note">Spoken in random order, never the same one twice in a row. For a richer male voice on iPad: Settings › Accessibility › Spoken Content › Voices › English, and download an “Enhanced” or “Premium” voice (Evan, Nathan, Aaron or Tom), then reopen this app.</div>
   </div>
 
   <!-- FREQUENCIES -->
   <div class="card">
     <h2>Frequency <label class="switch"><input type="checkbox" id="toneOn" checked><span class="slider"></span></label></h2>
     <div class="chips" id="freqs"></div>
-    <div class="custom"><input id="customHz" type="number" inputmode="decimal" placeholder="Custom Hz (20–2000)"><button id="customSet">Set</button></div>
-    <div class="row"><label>Tone volume</label><input type="range" id="toneVol" min="0" max="100" value="35"><span class="val" id="toneVolV">35%</span></div>
+    <div class="custom"><input id="customHz" type="number" inputmode="decimal" placeholder="Custom Hz (20–2000)"><button class="btn" id="customSet">Set</button></div>
+    <div class="row"><label>Tone volume</label><input type="range" id="toneVol" min="0" max="100" value="30"><span class="val" id="toneVolV"></span></div>
     <div class="row"><label>Binaural</label>
-      <div class="seg" id="binaural" style="flex:1">
-        <button data-v="0" class="on">Off</button><button data-v="2">Delta 2</button><button data-v="6">Theta 6</button><button data-v="10">Alpha 10</button>
+      <div class="seg" id="binaural">
+        <button data-v="0" class="on">Off</button><button data-v="2">Delta</button><button data-v="6">Theta</button><button data-v="10">Alpha</button>
       </div>
     </div>
-    <div class="note">Binaural beats need headphones — each ear gets a slightly different pitch.</div>
+    <div class="note">Binaural beats need headphones. Delta for sleep, Theta for deep meditation, Alpha for calm focus.</div>
   </div>
 
   <!-- BREATH -->
@@ -127,84 +158,161 @@
     </div>
   </div>
 
-  <!-- TIMER -->
+  <!-- SESSION -->
   <div class="card">
     <h2>Session</h2>
-    <div class="seg" id="dur">
-      <button data-v="5">5 min</button><button data-v="10" class="on">10</button><button data-v="15">15</button><button data-v="20">20</button><button data-v="30">30</button><button data-v="0">∞</button>
+    <div class="row"><label>Length</label>
+      <div class="seg" id="dur">
+        <button data-v="5">5</button><button data-v="10" class="on">10</button><button data-v="15">15</button><button data-v="20">20</button><button data-v="30">30</button><button data-v="60">60</button><button data-v="0">∞</button>
+      </div>
     </div>
-    <div class="row"><label>Bell</label><label class="switch"><input type="checkbox" id="bellOn" checked><span class="slider"></span></label><span class="note" style="margin:0">Singing bowl at start &amp; end</span></div>
+    <div class="row"><label>Interval bell</label>
+      <div class="seg" id="interval">
+        <button data-v="0" class="on">Off</button><button data-v="2">2m</button><button data-v="3">3m</button><button data-v="5">5m</button><button data-v="10">10m</button>
+      </div>
+    </div>
+    <div class="row"><label>Wind down</label>
+      <div class="seg" id="wind">
+        <button data-v="0" class="on">Off</button><button data-v="3">Last 3m</button><button data-v="5">Last 5m</button><button data-v="10">Last 10m</button>
+      </div>
+    </div>
+    <div class="row"><label>Start/end bell</label><label class="switch"><input type="checkbox" id="bellOn" checked><span class="slider"></span></label></div>
+    <div class="note">Wind down slowly fades all sound and dims the screen at the end of a timed session. It skips the closing bell, so you can drift off to sleep.</div>
   </div>
 
-  <footer>Keep your screen on while meditating.<br>On iPhone/iPad, turn the ringer on if you hear nothing.</footer>
+  <footer>Your settings are remembered on this device.<br>On iPhone/iPad, turn the ringer on if you hear nothing.</footer>
 </div>
 
 <script>
+{
 const $ = id => document.getElementById(id);
-const FREQS = [
-  {hz:136.1,n:"Om",d:"Earth tone"},
-  {hz:174,n:"174",d:"Grounding"},
-  {hz:285,n:"285",d:"Renewal"},
-  {hz:396,n:"396",d:"Release"},
-  {hz:417,n:"417",d:"Change"},
-  {hz:432,n:"432",d:"Natural tuning"},
-  {hz:440,n:"440",d:"Concert A"},
-  {hz:528,n:"528",d:"Love / peace"},
-  {hz:639,n:"639",d:"Connection"},
-  {hz:741,n:"741",d:"Clarity"},
-  {hz:852,n:"852",d:"Intuition"},
-  {hz:963,n:"963",d:"Stillness"},
-];
-const S = { hz:528, beat:0, mode:"chant", breath:[5,0,5,0], dur:10, running:false };
+const store = { get(k,d){try{const v=localStorage.getItem("stillness."+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+                set(k,v){try{localStorage.setItem("stillness."+k,JSON.stringify(v));}catch(e){}} };
 
-// ---------- UI build ----------
+const FREQS = [
+  {hz:136.1,n:"Om",d:"Earth tone"},{hz:174,n:"174",d:"Grounding"},{hz:285,n:"285",d:"Renewal"},
+  {hz:396,n:"396",d:"Release"},{hz:417,n:"417",d:"Change"},{hz:432,n:"432",d:"Natural tuning"},
+  {hz:440,n:"440",d:"Concert A"},{hz:528,n:"528",d:"Love / peace"},{hz:639,n:"639",d:"Connection"},
+  {hz:741,n:"741",d:"Clarity"},{hz:852,n:"852",d:"Intuition"},{hz:963,n:"963",d:"Stillness"},
+];
+
+const AFFIRMATIONS = [
+  "I am a magnet for abundance.",
+  "Money flows to me easily and freely.",
+  "Life is good, great, and grand.",
+  "I am grateful for the overflowing abundance in my life.",
+  "Every day, in every way, I am growing richer in every area of my life.",
+  "I give generously, and I receive generously.",
+  "Opportunities find me everywhere I go.",
+  "I am worthy of wealth, health, and lasting peace.",
+  "My cup runs over.",
+  "I am a wise steward of everything entrusted to me.",
+  "Wealth builds steadily in my life.",
+  "I attract the right people, the right ideas, and the right resources at the right time.",
+  "My family is blessed and provided for, for generations.",
+  "I am calm, confident, and fully supplied.",
+  "Abundance is my natural state.",
+  "I expect good things, and good things come to me.",
+  "I have more than enough, and I share it with joy.",
+  "My income grows, even while I rest.",
+  "I am open to receive every good thing meant for me.",
+  "Peace guards my heart and my mind.",
+  "I am building a legacy of abundance.",
+  "Prosperity is drawn to me naturally.",
+];
+const ASKFIRMATIONS = [
+  "Why am I so abundant?",
+  "Why does money come to me so easily?",
+  "Why is my life so good, great, and grand?",
+  "Why am I so grateful for everything I have?",
+  "Why do the right opportunities always find me?",
+  "Why am I so blessed?",
+  "Why do I always have more than enough?",
+  "Why is it so easy for me to build wealth?",
+  "Why am I so at peace?",
+  "Why do I attract such good people into my life?",
+  "Why does my family prosper more every year?",
+  "Why am I such a wise steward of my resources?",
+  "Why do my ideas create so much value?",
+  "Why am I so generous, and so richly supplied?",
+  "Why is my health so strong and my mind so clear?",
+  "Why do I wake up every day expecting good things?",
+  "How did I become so prosperous?",
+  "Why does abundance follow me everywhere I go?",
+];
+
+let voices=[], bag=[], last="", affTimer=null, windLevel=1, hideTimer=null;
+const S = { hz:528, beat:0, mode:"chant", voice:"choir", breath:[5,0,5,0], dur:10, interval:0, wind:0,
+            affMode:"both", affGap:45, running:false };
+
+// ---------- UI ----------
 const fbox = $("freqs");
+function markFreq(){ [...fbox.children].forEach((c,i)=>c.classList.toggle("on",FREQS[i].hz===S.hz)); }
 FREQS.forEach(f=>{
-  const b=document.createElement("button");
-  b.className="chip"+(f.hz===S.hz?" on":"");
+  const b=document.createElement("button"); b.className="chip";
   b.innerHTML=`${f.n}${f.n==="Om"?"":" Hz"}<small>${f.d}</small>`;
-  b.onclick=()=>{setHz(f.hz); [...fbox.children].forEach(c=>c.classList.remove("on")); b.classList.add("on");};
+  b.onclick=()=>{setHz(f.hz);markFreq();};
   fbox.appendChild(b);
 });
-$("customSet").onclick=()=>{
-  const v=parseFloat($("customHz").value);
-  if(v>=20&&v<=2000){setHz(v);[...fbox.children].forEach(c=>c.classList.remove("on"));}
-};
+$("customSet").onclick=()=>{ const v=parseFloat($("customHz").value); if(v>=20&&v<=2000){setHz(v);markFreq();} };
+
 function seg(id,cb){
-  const el=$(id);
-  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{
-    el.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");cb(b.dataset.v);
-  });
+  const el=$(id), btns=[...el.querySelectorAll("button")];
+  const pick=(v,silent)=>{ const b=btns.find(x=>x.dataset.v===v); if(!b) return;
+    btns.forEach(x=>x.classList.remove("on")); b.classList.add("on"); store.set(id,v); cb(v,silent); };
+  btns.forEach(b=>b.onclick=()=>pick(b.dataset.v));
+  const saved=store.get(id,null); if(saved!==null) pick(saved,true);
 }
-seg("omMode",v=>{S.mode=v; if(S.running) restartOm();});
+seg("omVoice",(v,s)=>{S.voice=v; if(S.running&&!s) restartOm();});
+seg("omMode",(v,s)=>{S.mode=v; if(S.running&&!s) restartOm();});
 seg("binaural",v=>{S.beat=+v; if(S.running) updateTone();});
 seg("breathPat",v=>{S.breath=v.split(",").map(Number); if(S.running) startBreath();});
 seg("dur",v=>{S.dur=+v;});
-function bindRange(id,fmt,cb){const r=$(id),o=$(id+"V");const f=()=>{o.textContent=fmt(r.value);cb&&cb(+r.value)};r.oninput=f;f();}
+seg("interval",v=>{S.interval=+v;});
+seg("wind",v=>{S.wind=+v;});
+seg("affMode",v=>{S.affMode=v; bag=[];});
+seg("affGap",v=>{S.affGap=+v; if(S.running) scheduleAff();});
+
+function bindRange(id,fmt,cb){
+  const r=$(id),o=$(id+"V"); const sv=store.get(id,null); if(sv!==null) r.value=sv;
+  const f=()=>{o.textContent=fmt(r.value);store.set(id,r.value);cb&&cb(+r.value)}; r.oninput=f; o.textContent=fmt(r.value);
+}
 bindRange("omPitch",v=>(+v).toFixed(1),()=>S.running&&updateOmPitch());
 bindRange("omPace",v=>v+"s");
 bindRange("omVol",v=>v+"%",()=>S.running&&setGains());
 bindRange("toneVol",v=>v+"%",()=>S.running&&setGains());
-["omOn","toneOn"].forEach(id=>$(id).onchange=()=>S.running&&setGains());
-$("breathOn").onchange=()=>{ if(S.running) startBreath(); };
+bindRange("affRate",v=>(+v).toFixed(2)+"×");
+bindRange("affVol",v=>v+"%");
+["omOn","toneOn","affOn","breathOn","bellOn"].forEach(id=>{
+  const el=$(id); const sv=store.get(id,null); if(sv!==null) el.checked=sv;
+  el.addEventListener("change",()=>{store.set(id,el.checked);
+    if(!S.running) return;
+    if(id==="omOn"||id==="toneOn") setGains();
+    if(id==="breathOn") startBreath();
+    if(id==="affOn") scheduleAff();
+  });
+});
+S.hz=store.get("hz",528); markFreq();
 
-// ---------- Audio ----------
-let ctx, master, omBus, toneBus, comp;
-let omNodes=[], omF1, omF2, omLP, omEnv, chantTimer=null;
-let toneL, toneR, toneSub;
-
+// ---------- Audio graph ----------
+let ctx, master, duckG, windG, comp, omBus, toneBus, glottal;
 function initAudio(){
   try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
   ctx = new (window.AudioContext||window.webkitAudioContext)();
-  comp = ctx.createDynamicsCompressor(); comp.threshold.value=-14; comp.ratio.value=4;
-  master = ctx.createGain(); master.gain.value=0;
-  // gentle reverb
-  const conv = ctx.createConvolver(); conv.buffer = impulse(3.5,2.5);
-  const wet = ctx.createGain(); wet.gain.value=.35;
-  omBus = ctx.createGain(); toneBus = ctx.createGain();
+  comp = ctx.createDynamicsCompressor(); comp.threshold.value=-18; comp.ratio.value=4; comp.attack.value=.02; comp.release.value=.4;
+  master=ctx.createGain(); master.gain.value=0;
+  duckG=ctx.createGain(); windG=ctx.createGain();
+  const conv=ctx.createConvolver(); conv.buffer=impulse(5,2.8);
+  const wet=ctx.createGain(); wet.gain.value=.42;
+  omBus=ctx.createGain(); toneBus=ctx.createGain();
   omBus.connect(master); toneBus.connect(master);
-  master.connect(comp); master.connect(conv); conv.connect(wet); wet.connect(comp);
+  master.connect(duckG); duckG.connect(windG);
+  windG.connect(comp); windG.connect(conv); conv.connect(wet); wet.connect(comp);
   comp.connect(ctx.destination);
+  // Glottal-pulse style waveform: a more human source than a raw sawtooth
+  const n=48, re=new Float32Array(n), im=new Float32Array(n);
+  for(let k=1;k<n;k++) im[k]=Math.pow(k,-1.25)*(k%2?1:.8)*(k>20?.6:1);
+  glottal=ctx.createPeriodicWave(re,im);
 }
 function impulse(sec,decay){
   const len=ctx.sampleRate*sec, b=ctx.createBuffer(2,len,ctx.sampleRate);
@@ -213,105 +321,189 @@ function impulse(sec,decay){
 }
 function setGains(){
   const t=ctx.currentTime;
-  omBus.gain.setTargetAtTime($("omOn").checked? (+$("omVol").value/100)*0.9 : 0, t, .3);
-  toneBus.gain.setTargetAtTime($("toneOn").checked? (+$("toneVol").value/100)*0.35 : 0, t, .3);
+  omBus.gain.setTargetAtTime($("omOn").checked?(+$("omVol").value/100):0,t,.3);
+  toneBus.gain.setTargetAtTime($("toneOn").checked?(+$("toneVol").value/100)*.3:0,t,.3);
 }
 
-// --- Om voice: rich sawtooth voices through vowel formant filters ---
+// ---------- Om: voices → vowel formants → lips ----------
+const VOICINGS = {
+  solo:  [[1,0],[1,7]],
+  choir: [[1,0],[1,-12],[1,11],[1,-5],[.5,4],[.5,-8],[2,6],[1.5,-3]],
+  monks: [[.5,0],[.5,-9],[.5,8],[.25,0],[1,-5],[.5,3]],
+};
+const VOWELS = { // male formants: F1,F2,F3, their gains, lip lowpass, nasal body
+  A:{f:[730,1090,2440],g:[1,.6,.28],lip:3200,body:.2},
+  O:{f:[570,840,2410], g:[1,.5,.2], lip:2200,body:.3},
+  U:{f:[320,800,2240], g:[1,.3,.1], lip:1100,body:.5},
+  M:{f:[260,700,2200], g:[.4,.06,.02],lip:420,body:1},
+};
+let om=null, chantTimer=null;
 function startOm(){
-  const f=+$("omPitch").value, t=ctx.currentTime;
-  omEnv = ctx.createGain(); omEnv.gain.value = S.mode==="drone"? 1 : 0;
-  omLP = ctx.createBiquadFilter(); omLP.type="lowpass"; omLP.frequency.value=1800; omLP.Q.value=.5;
-  omF1 = ctx.createBiquadFilter(); omF1.type="bandpass"; omF1.Q.value=5;
-  omF2 = ctx.createBiquadFilter(); omF2.type="bandpass"; omF2.Q.value=8;
-  const g1=ctx.createGain(); g1.gain.value=1.4; const g2=ctx.createGain(); g2.gain.value=.6;
-  const body=ctx.createGain(); body.gain.value=.25; // low hum always present
-  const bodyLP=ctx.createBiquadFilter(); bodyLP.type="lowpass"; bodyLP.frequency.value=f*2.2;
-  const mix=ctx.createGain(); mix.gain.value=.5;
+  const f=+$("omPitch").value, voicing=VOICINGS[S.voice];
+  const env=ctx.createGain(); env.gain.value=S.mode==="drone"?1:0;
+  const src=ctx.createGain(); src.gain.value=.55/Math.sqrt(voicing.length);
+  const F=[0,1,2].map(i=>{const b=ctx.createBiquadFilter();b.type="bandpass";b.Q.value=[7,9,13][i];const g=ctx.createGain();b.connect(g);return{b,g};});
+  const bodyF=ctx.createBiquadFilter(); bodyF.type="lowpass"; bodyF.frequency.value=f*1.6; bodyF.Q.value=1.2;
+  const bodyG=ctx.createGain();
+  const lip=ctx.createBiquadFilter(); lip.type="lowpass"; lip.Q.value=.6;
+  const mix=ctx.createGain(); mix.gain.value=S.voice==="monks"?3.2:2.6;
+  src.connect(bodyF); bodyF.connect(bodyG); bodyG.connect(mix);
+  F.forEach(x=>{src.connect(x.b); x.g.connect(mix);});
+  mix.connect(lip); lip.connect(env); env.connect(omBus);
 
-  // vibrato
-  const lfo=ctx.createOscillator(); lfo.frequency.value=4.8; const lfoG=ctx.createGain(); lfoG.gain.value=f*.004;
-  lfo.connect(lfoG); lfo.start();
-  const voices=[[1,0,"sawtooth"],[1,-7,"sawtooth"],[1,6,"sawtooth"],[.5,0,"sine"],[2,3,"triangle"]];
-  const src=ctx.createGain(); src.gain.value=.18;
-  omNodes=[lfo];
-  voices.forEach(([mul,det,type])=>{
-    const o=ctx.createOscillator(); o.type=type; o.frequency.value=f*mul; o.detune.value=det;
-    lfoG.connect(o.frequency); o.connect(src); o.start(); o.baseMul=mul; omNodes.push(o);
+  const oscs=[], extra=[];
+  voicing.forEach(([mul,det])=>{
+    const o=ctx.createOscillator(); o.setPeriodicWave(glottal);
+    o.frequency.value=f*mul; o.baseMul=mul; o.baseDet=det+(Math.random()*6-3); o.detune.value=o.baseDet;
+    const vib=ctx.createOscillator(); vib.frequency.value=4.4+Math.random()*1.1;
+    const vibG=ctx.createGain(); vibG.gain.value=f*mul*.003; vib.connect(vibG); vibG.connect(o.frequency);
+    const drift=ctx.createOscillator(); drift.frequency.value=.06+Math.random()*.15;
+    const driftG=ctx.createGain(); driftG.gain.value=f*mul*.0035; drift.connect(driftG); driftG.connect(o.frequency);
+    const pan=ctx.createStereoPanner?ctx.createStereoPanner():null;
+    const vg=ctx.createGain(); vg.gain.value=mul<1?1.15:mul>1?.55:1;
+    o.connect(vg); if(pan){pan.pan.value=voicing.length>2?(Math.random()*1.2-.6):0; vg.connect(pan); pan.connect(src);} else vg.connect(src);
+    [o,vib,drift].forEach(x=>x.start()); oscs.push(o); extra.push(vib,drift,vibG,driftG,vg,pan);
   });
-  src.connect(omF1); src.connect(omF2); src.connect(bodyLP);
-  omF1.connect(g1); omF2.connect(g2); g1.connect(mix); g2.connect(mix);
-  bodyLP.connect(body); body.connect(mix);
-  mix.connect(omLP); omLP.connect(omEnv); omEnv.connect(omBus);
-  omNodes.push(omF1,omF2,omLP,omEnv,bodyLP);
-  omNodes.bodyLP=bodyLP;
+  // breath noise for the soft "h" onset of each chant
+  const nb=ctx.createBuffer(1,ctx.sampleRate*1,ctx.sampleRate), nd=nb.getChannelData(0);
+  for(let i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
+  const noise=ctx.createBufferSource(); noise.buffer=nb; noise.loop=true;
+  const nF=ctx.createBiquadFilter(); nF.type="bandpass"; nF.frequency.value=1400; nF.Q.value=.8;
+  const nG=ctx.createGain(); nG.gain.value=0; noise.connect(nF); nF.connect(nG); nG.connect(omBus); noise.start();
 
-  if(S.mode==="drone"){ setVowel("U",t,0); omF1.frequency.value=380; omF2.frequency.value=900; }
-  else scheduleChant(t+.2);
+  om={env,F,bodyF,bodyG,lip,oscs,nG,all:[env,src,bodyF,bodyG,lip,mix,noise,nF,nG,...F.flatMap(x=>[x.b,x.g]),...oscs,...extra]};
+  if(S.mode==="drone"){
+    setVowel("O",ctx.currentTime,false);
+    // slow, living vowel drift between "O" and "U"
+    const l=ctx.createOscillator(); l.frequency.value=.05; const lg=ctx.createGain(); lg.gain.value=110;
+    l.connect(lg); lg.connect(F[0].b.frequency); l.start(); om.all.push(l,lg);
+  } else scheduleChant(ctx.currentTime+.15);
 }
-function setVowel(v,t,ramp){
-  const V={A:[750,1150,2200],U:[330,800,900],M:[260,600,420]}[v];
-  const fn = ramp? (p,val)=>p.linearRampToValueAtTime(val,t+ramp) : (p,val)=>p.setValueAtTime(val,t);
-  fn(omF1.frequency,V[0]); fn(omF2.frequency,V[1]); fn(omLP.frequency,V[2]);
+function setVowel(name,t,ramp){
+  const v=VOWELS[name];
+  const go=(p,val)=>ramp?p.linearRampToValueAtTime(val,t):p.setValueAtTime(val,t);
+  om.F.forEach((x,i)=>{go(x.b.frequency,v.f[i]);go(x.g.gain,v.g[i]);});
+  go(om.lip.frequency,v.lip); go(om.bodyG.gain,v.body);
 }
 function scheduleChant(t0){
-  const T=+$("omPace").value, e=omEnv.gain;
-  const a=T*.12, A=T*.22, U=T*.22, M=T*.34; // remaining ~10% is breath
+  if(!om) return;
+  const T=+$("omPace").value, e=om.env.gain;
   e.cancelScheduledValues(t0); e.setValueAtTime(0,t0);
-  e.linearRampToValueAtTime(1,t0+a);
-  setVowel("A",t0,0);
-  omF1.frequency.setValueAtTime(750,t0+a); omF2.frequency.setValueAtTime(1150,t0+a); omLP.frequency.setValueAtTime(2200,t0+a);
-  setVowel("U",t0+a+A,U*.6);
-  omF1.frequency.setValueAtTime(330,t0+a+A+U*.6); omF2.frequency.setValueAtTime(800,t0+a+A+U*.6); omLP.frequency.setValueAtTime(900,t0+a+A+U*.6);
-  setVowel("M",t0+a+A+U,M*.4);
-  e.setValueAtTime(1,t0+a+A+U+M*.5);
-  e.linearRampToValueAtTime(0,t0+a+A+U+M);
-  chantTimer=setTimeout(()=>{ if(S.running&&S.mode==="chant") scheduleChant(ctx.currentTime+.05); }, T*1000-60);
+  // soft breath onset
+  om.nG.gain.cancelScheduledValues(t0); om.nG.gain.setValueAtTime(0,t0);
+  om.nG.gain.linearRampToValueAtTime(.05,t0+.12); om.nG.gain.linearRampToValueAtTime(0,t0+.45);
+  // natural pitch scoop into the note
+  om.oscs.forEach(o=>{o.detune.cancelScheduledValues(t0);o.detune.setValueAtTime(o.baseDet-45,t0);o.detune.linearRampToValueAtTime(o.baseDet,t0+.4);});
+  e.setTargetAtTime(1,t0+.08,T*.03);
+  setVowel("A",t0,false);
+  setVowel("A",t0+T*.14,true);
+  setVowel("O",t0+T*.28,true);
+  setVowel("U",t0+T*.44,true);
+  setVowel("M",t0+T*.58,true);
+  e.setValueAtTime(1,t0+T*.6);
+  e.linearRampToValueAtTime(.75,t0+T*.8);
+  e.linearRampToValueAtTime(0,t0+T*.9);
+  clearTimeout(chantTimer);
+  chantTimer=setTimeout(()=>{ if(S.running&&S.mode==="chant"&&om) scheduleChant(ctx.currentTime+.05); }, T*1000-50);
 }
 function stopOm(){
   clearTimeout(chantTimer);
-  omNodes.forEach(n=>{try{n.stop&&n.stop();}catch(e){} try{n.disconnect();}catch(e){}}); omNodes=[];
+  if(!om) return;
+  om.all.forEach(n=>{ if(!n) return; try{n.stop&&n.stop();}catch(e){} try{n.disconnect();}catch(e){} });
+  om=null;
 }
 function restartOm(){ stopOm(); startOm(); }
 function updateOmPitch(){
-  const f=+$("omPitch").value,t=ctx.currentTime;
-  omNodes.forEach(o=>{ if(o.baseMul) o.frequency.setTargetAtTime(f*o.baseMul,t,.1); });
-  if(omNodes.bodyLP) omNodes.bodyLP.frequency.setTargetAtTime(f*2.2,t,.1);
+  if(!om) return; const f=+$("omPitch").value,t=ctx.currentTime;
+  om.oscs.forEach(o=>o.frequency.setTargetAtTime(f*o.baseMul,t,.1));
+  om.bodyF.frequency.setTargetAtTime(f*1.6,t,.1);
 }
 
-// --- Pure tone / binaural ---
+// ---------- Tone / binaural ----------
+let toneL,toneR,toneSub;
 function startTone(){
   const merger=ctx.createChannelMerger(2);
   toneL=ctx.createOscillator(); toneR=ctx.createOscillator(); toneSub=ctx.createOscillator();
-  [toneL,toneR,toneSub].forEach(o=>o.type="sine");
   const subG=ctx.createGain(); subG.gain.value=.25;
   toneL.connect(merger,0,0); toneR.connect(merger,0,1);
   toneSub.connect(subG); subG.connect(merger,0,0); subG.connect(merger,0,1);
   merger.connect(toneBus);
-  updateTone(true);
-  [toneL,toneR,toneSub].forEach(o=>o.start());
+  updateTone(true); [toneL,toneR,toneSub].forEach(o=>o.start());
 }
 function updateTone(now){
-  const t=ctx.currentTime, k=now?0:.15;
-  const L=S.hz, R=S.hz+S.beat;
-  if(now){toneL.frequency.value=L;toneR.frequency.value=R;toneSub.frequency.value=S.hz/2;}
-  else{toneL.frequency.setTargetAtTime(L,t,k);toneR.frequency.setTargetAtTime(R,t,k);toneSub.frequency.setTargetAtTime(S.hz/2,t,k);}
+  if(!toneL) return; const t=ctx.currentTime;
+  const set=(p,v)=>now?p.value=v:p.setTargetAtTime(v,t,.15);
+  set(toneL.frequency,S.hz); set(toneR.frequency,S.hz+S.beat); set(toneSub.frequency,S.hz/2);
 }
-function stopTone(){ [toneL,toneR,toneSub].forEach(o=>{try{o.stop();o.disconnect();}catch(e){}}); }
-function setHz(hz){ S.hz=hz; if(S.running) updateTone(); }
+function stopTone(){ [toneL,toneR,toneSub].forEach(o=>{try{o.stop();o.disconnect();}catch(e){}}); toneL=null; }
+function setHz(hz){ S.hz=hz; store.set("hz",hz); if(S.running) updateTone(); }
 
-// --- Singing bowl ---
-function bell(){
-  if(!$("bellOn").checked) return;
-  const t=ctx.currentTime, base=220;
-  [[1,1,9],[2.76,.5,6],[5.4,.25,4],[8.93,.12,2.5]].forEach(([r,amp,dec])=>{
-    const o=ctx.createOscillator(),g=ctx.createGain(); o.type="sine"; o.frequency.value=base*r;
-    const o2=ctx.createOscillator(); o2.frequency.value=base*r+1.5; o2.connect(g);
-    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(amp*.25,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+dec);
-    o.connect(g); g.connect(comp);
-    o.start(t);o2.start(t);o.stop(t+dec);o2.stop(t+dec);
+// ---------- Bells ----------
+function bowl(base,amp){
+  const t=ctx.currentTime;
+  [[1,1,10],[2.76,.5,7],[5.4,.22,4.5],[8.93,.1,2.5]].forEach(([r,a,dec])=>{
+    const g=ctx.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(a*amp,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+dec);
+    [0,1.3].forEach(beat=>{const o=ctx.createOscillator(); o.frequency.value=base*r+beat; o.connect(g); o.start(t); o.stop(t+dec);});
+    g.connect(windG);
   });
 }
+const bigBell=()=>{ if($("bellOn").checked) bowl(196,.28); };
+const smallBell=()=>bowl(293.66,.14);
+
+// ---------- Spoken affirmations ----------
+const synth=window.speechSynthesis;
+const MALE=["Evan","Nathan","Aaron","Tom","Arthur","Daniel","Gordon","Oliver","Reed","Rishi","Fred","Alex","Ralph","Eddy","Rocko","Lee","Thomas","Albert","Google UK English Male","Microsoft Guy","Microsoft David","Microsoft Mark","Microsoft Andrew","Microsoft Brian","Microsoft Christopher","Microsoft Eric","Microsoft Roger","Microsoft Steffan"];
+function voiceRank(v){ const q=/premium/i.test(v.name)?0:/enhanced/i.test(v.name)?1:2;
+  const i=MALE.findIndex(m=>v.name.startsWith(m)); return (i<0?99:i)+q*0.1; }
+function loadVoices(){
+  if(!synth) return;
+  voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));
+  if(!voices.length) return;
+  voices.sort((a,b)=>voiceRank(a)-voiceRank(b)||a.name.localeCompare(b.name));
+  const sel=$("voiceSel"), saved=store.get("voice",null);
+  sel.innerHTML="";
+  voices.forEach((v,i)=>{const o=document.createElement("option");o.value=v.name;
+    o.textContent=v.name+(voiceRank(v)<99?" ♂":"")+" ("+v.lang+")";sel.appendChild(o);});
+  sel.value = saved && voices.some(v=>v.name===saved) ? saved : voices[0].name;
+}
+if(synth){ loadVoices(); synth.onvoiceschanged=loadVoices; setTimeout(loadVoices,800); }
+else { $("affCard").querySelector(".note").textContent="Spoken voice isn’t available in this browser."; }
+$("voiceSel").onchange=()=>store.set("voice",$("voiceSel").value);
+
+function nextLine(){
+  if(!bag.length){
+    const pool = S.affMode==="aff"?AFFIRMATIONS : S.affMode==="ask"?ASKFIRMATIONS : AFFIRMATIONS.concat(ASKFIRMATIONS);
+    bag=pool.slice().sort(()=>Math.random()-.5);
+    if(bag[0]===last) bag.push(bag.shift());
+  }
+  return last=bag.shift();
+}
+function say(text,vol,onEnd){
+  if(!synth) return;
+  const u=new SpeechSynthesisUtterance(text);
+  const v=voices.find(x=>x.name===$("voiceSel").value); if(v){u.voice=v;u.lang=v.lang;}
+  u.rate=+$("affRate").value; u.pitch=.85; u.volume=vol;
+  u.onstart=()=>duck(true); u.onend=u.onerror=()=>{duck(false); onEnd&&onEnd();};
+  synth.cancel(); synth.speak(u);
+}
+function duck(on){ if(ctx&&S.running) duckG.gain.setTargetAtTime(on?.5:1,ctx.currentTime,on?.25:.8); }
+function speakAff(){
+  if(!S.running||!$("affOn").checked||windLevel<.45) return;
+  const text=nextLine(), el=$("affText");
+  el.textContent=text; el.classList.add("show");
+  clearTimeout(hideTimer);
+  say(text,(+$("affVol").value/100)*Math.min(1,windLevel*1.2),()=>{hideTimer=setTimeout(()=>el.classList.remove("show"),3500);});
+}
+function scheduleAff(first){
+  clearTimeout(affTimer);
+  if(!S.running||!$("affOn").checked){ $("affText").classList.remove("show"); return; }
+  const gap=S.affGap*1000, delay=first?9000:gap*(.75+Math.random()*.5);
+  affTimer=setTimeout(()=>{speakAff();scheduleAff();},delay);
+}
+$("previewVoice").onclick=()=>{
+  if(!synth) return;
+  say(S.affMode==="ask"?"Why am I so abundant?":"I am a magnet for abundance. Life is good, great, and grand.",+$("affVol").value/100);
+};
 
 // ---------- Breath ----------
 let breathTimer=null;
@@ -323,10 +515,9 @@ function startBreath(){
   const [i,h1,o,h2]=S.breath;
   const steps=[["Breathe in",i,1.15],["Hold",h1,1.15],["Breathe out",o,.7],["Hold",h2,.7]].filter(s=>s[1]>0);
   let k=0;
-  const next=()=>{
-    if(!S.running) return;
-    const [label,sec,scale]=steps[k%steps.length]; k++;
-    phaseEl.textContent=label;
+  const next=()=>{ if(!S.running) return;
+    const [label,sec,scale]=steps[k++%steps.length];
+    phaseEl.textContent = windLevel<1 ? "Winding down" : label;
     orb.style.transition=`transform ${sec}s ease-in-out`; orb.style.transform=`scale(${scale})`;
     breathTimer=setTimeout(next,sec*1000);
   };
@@ -334,45 +525,62 @@ function startBreath(){
 }
 
 // ---------- Session ----------
-let endAt=0, tick=null, wakeLock=null;
+let startAt=0,endAt=0,tick=null,wakeLock=null,nextBell=0;
 async function start(){
   if(!ctx) initAudio();
   if(ctx.state!=="running") await ctx.resume();
-  S.running=true;
+  if(synth){ const u=new SpeechSynthesisUtterance(" "); u.volume=0; synth.speak(u); } // unlock speech on iOS
+  S.running=true; windLevel=1;
+  const t=ctx.currentTime;
+  duckG.gain.value=1; windG.gain.cancelScheduledValues(t); windG.gain.value=1; $("dim").style.opacity=0;
   startOm(); startTone(); setGains();
-  master.gain.cancelScheduledValues(ctx.currentTime);
-  master.gain.setValueAtTime(0,ctx.currentTime); master.gain.linearRampToValueAtTime(.9,ctx.currentTime+4);
-  bell(); startBreath();
-  endAt = S.dur? Date.now()+S.dur*60000 : 0;
-  tick=setInterval(updateClock,500); updateClock();
+  master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(0,t); master.gain.linearRampToValueAtTime(.9,t+5);
+  bigBell(); startBreath(); scheduleAff(true);
+  startAt=Date.now(); endAt=S.dur?startAt+S.dur*60000:0;
+  nextBell = S.interval? startAt+S.interval*60000 : 0;
+  tick=setInterval(update,500); update();
   $("playBtn").textContent="❚❚"; $("playBtn").setAttribute("aria-label","Stop");
-  try{ wakeLock = await navigator.wakeLock?.request("screen"); }catch(e){}
+  try{ wakeLock=await navigator.wakeLock?.request("screen"); }catch(e){}
 }
 function stop(finished){
   if(!S.running) return;
-  S.running=false; clearInterval(tick); clearTimeout(breathTimer);
-  if(finished) bell();
+  const wound = finished && S.wind>0;
+  S.running=false; clearInterval(tick); clearTimeout(breathTimer); clearTimeout(affTimer);
+  if(synth) synth.cancel();
+  if(finished && !wound) bigBell();
   const t=ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value,t);
   master.gain.linearRampToValueAtTime(0,t+3);
-  setTimeout(()=>{ if(!S.running){stopOm();stopTone();} },3200);
+  setTimeout(()=>{ if(!S.running){ stopOm(); stopTone(); windG.gain.value=1; } },3300);
   orb.style.transition="transform 3s"; orb.style.transform=""; orb.classList.add("idle");
-  phaseEl.textContent = finished? "Session complete 🙏" : "Tap to begin";
-  $("timeLeft").textContent="";
+  phaseEl.textContent = finished ? "Session complete 🙏" : "Tap to begin";
+  $("affText").classList.remove("show"); $("timeLeft").textContent="";
+  if(!wound) $("dim").style.opacity=0;
   $("playBtn").textContent="▶"; $("playBtn").setAttribute("aria-label","Start");
   try{ wakeLock?.release(); }catch(e){}
 }
-function updateClock(){
+function update(){
+  const now=Date.now();
+  if(nextBell && now>=nextBell && (!endAt || endAt-now>20000) && windLevel>.6){ smallBell(); nextBell+=S.interval*60000; }
   if(!endAt){ $("timeLeft").textContent="∞"; return; }
-  const ms=endAt-Date.now();
+  const ms=endAt-now;
   if(ms<=0){ stop(true); return; }
   const s=Math.ceil(ms/1000); $("timeLeft").textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+  const windMs=Math.min(S.wind*60000,S.dur*60000);
+  if(S.wind && ms<windMs){
+    windLevel=ms/windMs;
+    windG.gain.setTargetAtTime(Math.pow(windLevel,1.6),ctx.currentTime,.8);
+    $("dim").style.opacity=((1-windLevel)*.88).toFixed(3);
+  }
 }
 $("playBtn").onclick=()=> S.running? stop(false) : start();
 document.addEventListener("visibilitychange",async()=>{
   if(document.visibilityState==="visible"&&S.running){
-    try{ if(ctx.state!=="running") await ctx.resume(); wakeLock = await navigator.wakeLock?.request("screen"); }catch(e){}
+    try{ if(ctx.state!=="running") await ctx.resume(); wakeLock=await navigator.wakeLock?.request("screen"); }catch(e){}
   }
 });
+// any tap brings the screen back up after a wind-down finishes
+document.addEventListener("pointerdown",()=>{ if(!S.running) $("dim").style.opacity=0; });
+}
 </script>
 </body>
 </html>
